@@ -19,6 +19,28 @@ premake5 xcode4
 
 will generate an `.xworkspace` file you can open to compile and run the program in Xcode.
 
+第一层：动态库源码（test/Test.cpp）
+Test.cpp编译后变成 libRePlexTest.so 动态库文件,这是被热重载的代码
+第二层：导出符号声明（test/pub/Test.h）
+告诉程序：动态库里有哪些东西可以调用
+第三层：热重载核心（lib/pub/RePlex.h）
+ReloadLibrary()
+      │
+      ▼
+   Unload()
+      │
+      ├─► dlclose()  ──► 卸载旧动态库
+      │
+      ▼
+    Load()
+      │
+      ├─► dlopen()   ──► 加载新的动态库
+      ├─► dlsym()    ──► 重新获取所有符号地址
+      │
+      ▼
+   完成！后续调用 foo() 将执行新版本代码
+第四层：测试程序（runtime/Main.cpp）
+
 # 在wsl下运行
 ## 1. 安装编译工具和依赖
 sudo apt update
