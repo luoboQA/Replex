@@ -56,11 +56,13 @@ protected:
    */
   template <size_t Index, typename Ret, typename... Args>
   Ret Execute(Args... args)
-  {
+  {  
+    // 索引0 → m_symbols[0] = {"foo", 0x7f8a4c0023a0}
     static_assert(Index >= 0 && Index < NumSymbols, "Out of bounds symbol index");
 
     auto symbol = m_symbols[Index];
     // 将 void* 转换为函数指针并调用
+    // 0x7f8a4c0023a0 变成 int(*)(int) 类型
     return reinterpret_cast<Ret(*)(Args...)>(symbol.second)(args...);
   }
 
