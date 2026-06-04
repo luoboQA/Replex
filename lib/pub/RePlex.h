@@ -62,7 +62,7 @@ protected:
 
     auto symbol = m_symbols[Index];
     // 将 void* 转换为函数指针并调用
-    // 0x7f8a4c0023a0 变成 int(*)(int) 类型
+    // 0x7f8a4c0023a0 变成 int(*)(int) 类型，并调用函数 参数为（args....）
     return reinterpret_cast<Ret(*)(Args...)>(symbol.second)(args...);
   }
 
