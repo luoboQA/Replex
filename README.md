@@ -19,43 +19,43 @@ premake5 xcode4
 
 will generate an `.xworkspace` file you can open to compile and run the program in Xcode.
 
-## 在wsl下运行
-# 1. 安装编译工具和依赖
+# 在wsl下运行
+## 1. 安装编译工具和依赖
 sudo apt update
 sudo apt install -y build-essential make g++
 
-# 2. 安装 Premake5（构建工具）
+## 2. 安装 Premake5（构建工具）
 wget https://github.com/premake/premake-core/releases/download/v5.0.0-beta2/premake-5.0.0-beta2-linux.tar.gz
 tar -xzf premake-5.0.0-beta2-linux.tar.gz
 sudo mv premake5 /usr/local/bin/
 
-# 3. 进入项目目录（根据你的实际路径调整）
+## 3. 进入项目目录（根据你的实际路径调整）
 cd /mnt/d/Vs_CodeSources/CC++/RePlex
 
-# 4. 初始化并更新 GoogleTest 子模块
+## 4. 初始化并更新 GoogleTest 子模块
 git submodule init
 git submodule update
 
-# 将 macOS 的动态库扩展名 .dylib 改为 Linux 的 .so
+## 将 macOS 的动态库扩展名 .dylib 改为 Linux 的 .so
 sed -i 's/libRePlexTest.dylib/libRePlexTest.so/g' test/pub/Test.h
 
-# 验证修改是否成功
+## 验证修改是否成功
 grep "GetPath" test/pub/Test.h -A 3
 
-# 生成 Makefile
+## 生成 Makefile
 premake5 gmake2
 
-# 清理之前的编译产物
+## 清理之前的编译产物
 make clean
 
-# 编译 Debug 版本
+## 编译 Debug 版本
 make config=debug
 
-# 验证编译产物是否生成
+## 验证编译产物是否生成
 ls -la bin/Debug/
 
-# 设置动态库搜索路径（必须）
+## 设置动态库搜索路径（必须）
 export LD_LIBRARY_PATH=./bin/Debug:$LD_LIBRARY_PATH
 
-# 运行测试程序
+## 运行测试程序
 ./bin/Debug/RePlexRuntime
